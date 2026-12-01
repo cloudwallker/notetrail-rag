@@ -49,6 +49,11 @@ public class NoteTrailController {
     return documentService.listDocuments();
   }
 
+  @GetMapping("/documents/{id}")
+  public DocumentView getDocument(@PathVariable long id) {
+    return documentService.getDocument(id);
+  }
+
   @DeleteMapping("/documents/{id}")
   public ResponseEntity<Void> deleteDocument(@PathVariable long id) {
     documentService.deleteDocument(id);
