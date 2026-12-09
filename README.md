@@ -119,3 +119,9 @@ The license check compares every recorded runtime dependency and its original li
 A local note retrieval and evidence workspace with readable source excerpts, clear operation feedback, keyboard navigation, and desktop and mobile layouts.
 
 本地笔记检索与证据工作台，提供易读的来源片段、明确的操作反馈、键盘导航和桌面及手机布局。
+
+## Search text variants / 字符写法
+
+Search tokenization now normalizes equivalent Unicode representations in both the query and note text. Full-width Latin letters and digits match their ordinary forms, and canonically equivalent accents match. Displayed source text is preserved.
+
+笔记索引与查询使用相同的 Unicode 正规化，全角拉丁字母和数字可以匹配半角写法，等价的重音字符可互相匹配。来源片段保留原文。
