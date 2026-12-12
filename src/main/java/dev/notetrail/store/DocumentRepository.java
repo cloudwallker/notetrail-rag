@@ -74,20 +74,28 @@ public class DocumentRepository {
   }
 
   public List<ChunkRecord> findAllChunks() {
+    return findChunks(null);
+  }
+
+  public List<ChunkRecord> findChunks(Long documentId) {
+    String filter = documentId == null ? "" : " WHERE c.document_id = ?";
+    Object[] parameters = documentId == null ? new Object[0] : new Object[] {documentId};
     return jdbcTemplate.query(
         """
         SELECT c.id, c.document_id, d.title, c.chunk_position, c.text
         FROM chunks c
         JOIN documents d ON d.id = c.document_id
-        ORDER BY c.document_id, c.chunk_position
-        """,
+          """
+            + filter
+            + " ORDER BY c.document_id, c.chunk_position",
         (resultSet, rowNumber) ->
             new ChunkRecord(
                 resultSet.getLong("id"),
                 resultSet.getLong("document_id"),
                 resultSet.getString("title"),
                 resultSet.getInt("chunk_position"),
-                resultSet.getString("text")));
+                resultSet.getString("text")),
+        parameters);
   }
 
   @Transactional

@@ -6,6 +6,29 @@ import dev.notetrail.api.ApiValidationException;
 public final class RequestValues {
   private RequestValues() {}
 
+  public static Long documentId(JsonNode value) {
+    if (value == null || value.isNull()) {
+      return null;
+    }
+    if (!value.isIntegralNumber() || !value.canConvertToLong() || value.longValue() <= 0) {
+      throw new ApiValidationException("documentId 必须是正整数。");
+    }
+    return value.longValue();
+  }
+
+  public static int maxPerDocument(JsonNode value) {
+    if (value == null || value.isNull()) {
+      return 10;
+    }
+    if (!value.isIntegralNumber()
+        || !value.canConvertToInt()
+        || value.intValue() < 1
+        || value.intValue() > 10) {
+      throw new ApiValidationException("maxPerDocument 必须是 1 到 10 之间的整数。");
+    }
+    return value.intValue();
+  }
+
   public static int topK(JsonNode value) {
     if (value == null || value.isNull()) {
       return 5;

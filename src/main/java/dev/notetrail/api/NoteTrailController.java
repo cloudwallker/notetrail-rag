@@ -64,7 +64,11 @@ public class NoteTrailController {
   public SearchResponse search(@RequestBody SearchRequest request) {
     requireBody(request);
     return new SearchResponse(
-        searchService.search(request.query(), RequestValues.topK(request.topK())));
+        searchService.search(
+            request.query(),
+            RequestValues.topK(request.topK()),
+            RequestValues.documentId(request.documentId()),
+            RequestValues.maxPerDocument(request.maxPerDocument())));
   }
 
   @PostMapping("/questions")

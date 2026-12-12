@@ -123,3 +123,29 @@ The license check compares every recorded runtime dependency and its original li
 A local note retrieval and evidence workspace with readable source excerpts, clear operation feedback, keyboard navigation, and desktop and mobile layouts.
 
 本地笔记检索与证据工作台，提供易读的来源片段、明确的操作反馈、键盘导航和桌面及手机布局。
+
+## Search text variants / 字符写法
+
+Search tokenization now normalizes equivalent Unicode representations in both the query and note text. Full-width Latin letters and digits match their ordinary forms, and canonically equivalent accents match. Displayed source text is preserved.
+
+笔记索引与查询使用相同的 Unicode 正规化，全角拉丁字母和数字可以匹配半角写法，等价的重音字符可互相匹配。来源片段保留原文。
+
+## Search within one note / 在单篇笔记中检索
+
+Send a positive integer `documentId` from `GET /api/documents` to `POST /api/search`. Only that note contributes to BM25 statistics and ranking, before `topK` is applied. An unknown ID yields an empty list. Omit the field or send `null` for the entire library.
+
+向 `POST /api/search` 传入从 `GET /api/documents` 获取的正整数 `documentId`。服务仅在该笔记的片段内计算 BM25 并排序，再截取前 `topK` 条。找不到该笔记时返回空列表。省略该字段或传 `null` 可检索全部笔记。
+
+```json
+{"query":"java","topK":3,"documentId":2}
+```
+
+## Diversify search results / 分散检索来源
+
+Pass `maxPerDocument` (integer 1–10) to `POST /api/search` to limit chunks from any one note. The ranked list is scanned until `topK` results are collected or candidates run out. Scores stay unchanged. Omitting the field or passing `null` preserves the previous ranking.
+
+向 `POST /api/search` 传入整数 `maxPerDocument`（1 至 10），即可限制每篇笔记返回的片段数。服务沿原始排名向后补足 `topK` 条，候选不足时返回实际条数。分数保持不变，省略或传 `null` 沿用原排序。
+
+```json
+{"query":"java","topK":3,"maxPerDocument":1}
+```

@@ -1,5 +1,6 @@
 package dev.notetrail.text;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -11,7 +12,8 @@ public class SearchTokenizer {
     List<String> tokens = new ArrayList<>();
     StringBuilder word = new StringBuilder();
     List<Integer> hanSequence = new ArrayList<>();
-    text.codePoints()
+    Normalizer.normalize(text, Normalizer.Form.NFKC)
+        .codePoints()
         .forEach(
             codePoint -> {
               if (Character.UnicodeScript.of(codePoint) == Character.UnicodeScript.HAN) {
