@@ -135,3 +135,13 @@ Send a positive integer `documentId` from `GET /api/documents` to `POST /api/sea
 ```json
 {"query":"java","topK":3,"documentId":2}
 ```
+
+## Diversify search results / 分散检索来源
+
+Pass `maxPerDocument` (integer 1–10) to `POST /api/search` to limit chunks from any one note. The ranked list is scanned until `topK` results are collected or candidates run out. Scores stay unchanged. Omitting the field or passing `null` preserves the previous ranking.
+
+向 `POST /api/search` 传入整数 `maxPerDocument`（1 至 10），即可限制每篇笔记返回的片段数。服务沿原始排名向后补足 `topK` 条，候选不足时返回实际条数。分数保持不变，省略或传 `null` 沿用原排序。
+
+```json
+{"query":"java","topK":3,"maxPerDocument":1}
+```

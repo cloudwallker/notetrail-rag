@@ -16,6 +16,19 @@ public final class RequestValues {
     return value.longValue();
   }
 
+  public static int maxPerDocument(JsonNode value) {
+    if (value == null || value.isNull()) {
+      return 10;
+    }
+    if (!value.isIntegralNumber()
+        || !value.canConvertToInt()
+        || value.intValue() < 1
+        || value.intValue() > 10) {
+      throw new ApiValidationException("maxPerDocument 必须是 1 到 10 之间的整数。");
+    }
+    return value.intValue();
+  }
+
   public static int topK(JsonNode value) {
     if (value == null || value.isNull()) {
       return 5;

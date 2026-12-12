@@ -62,7 +62,8 @@ public class NoteTrailController {
         searchService.search(
             request.query(),
             RequestValues.topK(request.topK()),
-            RequestValues.documentId(request.documentId())));
+            RequestValues.documentId(request.documentId()),
+            RequestValues.maxPerDocument(request.maxPerDocument())));
   }
 
   @PostMapping("/questions")

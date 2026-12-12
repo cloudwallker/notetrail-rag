@@ -33,7 +33,14 @@ public class SearchService {
   }
 
   public List<Hit> search(String query, int topK, Long documentId) {
+    return search(query, topK, documentId, 10);
+  }
+
+  public List<Hit> search(String query, int topK, Long documentId, int maxPerDocument) {
     validateQuery(query);
+    if (maxPerDocument < 1 || maxPerDocument > 10) {
+      throw new ApiValidationException("maxPerDocument 必须在 1 到 10 之间。");
+    }
     if (topK < 1 || topK > 10) {
       throw new ApiValidationException("topK 必须在 1 到 10 之间。");
     }
@@ -75,14 +82,23 @@ public class SearchService {
                 score));
       }
     }
-    return hits.stream()
-        .sorted(
-            Comparator.comparingDouble(Hit::score)
-                .reversed()
-                .thenComparingLong(Hit::documentId)
-                .thenComparingInt(Hit::position))
-        .limit(topK)
-        .toList();
+    hits.sort(
+        Comparator.comparingDouble(Hit::score)
+            .reversed()
+            .thenComparingLong(Hit::documentId)
+            .thenComparingInt(Hit::position));
+    // Apply the per-note cap before taking topK, preserving the global BM25 order.
+    Map<Long, Integer> counts = new HashMap<>();
+    List<Hit> selected = new ArrayList<>();
+    for (Hit hit : hits) {
+      if (counts.merge(hit.documentId(), 1, Integer::sum) <= maxPerDocument) {
+        selected.add(hit);
+        if (selected.size() == topK) {
+          break;
+        }
+      }
+    }
+    return List.copyOf(selected);
   }
 
   private void validateQuery(String query) {
