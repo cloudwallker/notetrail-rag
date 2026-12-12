@@ -52,6 +52,22 @@ class DocumentSearchTest {
           """,
               SearchRequest.class);
       assertThat(controller.search(global).hits()).hasSize(2);
+      var strict =
+          mapper.readValue(
+              """
+              {"query":"java python", "matchAll":true}
+              """,
+              SearchRequest.class);
+      var expected =
+          search.search("java python", 5).stream()
+              .filter(hit -> hit.documentId() == second.id())
+              .toList();
+      assertThat(expected).hasSize(1);
+      assertThat(controller.search(strict).hits()).isEqualTo(expected);
+      assertThat(search.search("java java", 5, null, 10, true)).hasSize(2);
+      assertThat(search.search("absent", 5, null, 10, true)).isEmpty();
+      assertThatThrownBy(() -> RequestValues.matchAll(mapper.readTree("1")))
+          .isInstanceOf(ApiValidationException.class);
     } finally {
       db.shutdown();
     }

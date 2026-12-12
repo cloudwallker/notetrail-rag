@@ -29,6 +29,16 @@ public final class RequestValues {
     return value.intValue();
   }
 
+  public static boolean matchAll(JsonNode value) {
+    if (value == null || value.isNull()) {
+      return false;
+    }
+    if (!value.isBoolean()) {
+      throw new ApiValidationException("matchAll 必须是布尔值。");
+    }
+    return value.booleanValue();
+  }
+
   public static int topK(JsonNode value) {
     if (value == null || value.isNull()) {
       return 5;

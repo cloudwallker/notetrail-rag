@@ -149,3 +149,7 @@ Pass `maxPerDocument` (integer 1–10) to `POST /api/search` to limit chunks fro
 ```json
 {"query":"java","topK":3,"maxPerDocument":1}
 ```
+
+For conjunctive retrieval, send `{"query":"java python","matchAll":true}` to `POST /api/search`. Each returned chunk must contain every distinct query token, including generated Chinese bigrams. The scoped corpus still determines BM25 scores. Omit the flag for any-token matching.
+
+向 `POST /api/search` 发送 `{"query":"java python","matchAll":true}` 可以要求每个片段包含所有不同的查询词，包括中文分词器生成的相邻双字词。评分仍基于原检索范围，省略该参数时匹配任一词即可。
