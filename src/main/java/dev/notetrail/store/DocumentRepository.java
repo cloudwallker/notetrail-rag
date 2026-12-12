@@ -3,6 +3,8 @@ package dev.notetrail.store;
 import dev.notetrail.api.DocumentNotFoundException;
 import dev.notetrail.api.DocumentView;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.Instant;
 import java.util.List;
@@ -49,13 +51,26 @@ public class DocumentRepository {
 
   public List<DocumentView> findAll() {
     return jdbcTemplate.query(
-        "SELECT id, title, chunk_count, created_at FROM documents ORDER BY id",
-        (resultSet, rowNumber) ->
-            new DocumentView(
-                resultSet.getLong("id"),
-                resultSet.getString("title"),
-                resultSet.getInt("chunk_count"),
-                Instant.parse(resultSet.getString("created_at"))));
+        "SELECT id, title, chunk_count, created_at FROM documents ORDER BY id", this::mapDocument);
+  }
+
+  public DocumentView findById(long id) {
+    return jdbcTemplate
+        .query(
+            "SELECT id, title, chunk_count, created_at FROM documents WHERE id = ?",
+            this::mapDocument,
+            id)
+        .stream()
+        .findFirst()
+        .orElseThrow(DocumentNotFoundException::new);
+  }
+
+  private DocumentView mapDocument(ResultSet result, int rowNumber) throws SQLException {
+    return new DocumentView(
+        result.getLong("id"),
+        result.getString("title"),
+        result.getInt("chunk_count"),
+        Instant.parse(result.getString("created_at")));
   }
 
   public List<ChunkRecord> findAllChunks() {

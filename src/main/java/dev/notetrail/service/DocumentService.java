@@ -28,6 +28,10 @@ public class DocumentService {
     return documentRepository.findAll();
   }
 
+  public DocumentView getDocument(long id) {
+    return documentRepository.findById(id);
+  }
+
   public void deleteDocument(long documentId) {
     if (documentId <= 0) {
       throw new DocumentNotFoundException();

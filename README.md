@@ -10,6 +10,10 @@ Answers default to offline extracts from retrieved passages, with no model key r
 
 默认从检索片段生成**本地摘录回答**，无需模型密钥；配置兼容接口后，可基于同一份检索证据调用模型生成回答。
 
+After importing a note, follow its HTTP Location header with `GET /api/documents/{id}` to read its title, chunk count and creation timestamp. A deleted or unknown ID returns 404.
+
+导入笔记后，可使用响应 Location 中的地址 `GET /api/documents/{id}` 查询标题、分块数和创建时间。记录已删除或编号不存在时返回 404。
+
 [Run locally / 本地运行](#运行) · [API](docs/api.md) · [Design / 设计说明](docs/design.md)
 
 Windows 可双击根目录 `start.bat`：自动查找 Java 21+。服务就绪后自动打开浏览器；保持终端窗口打开，按 Ctrl+C 停止服务。再次双击会打开已运行的同名服务。缺少 JAR 时会提示先构建；启动失败保留错误信息。`start.bat -Check` 仅检查启动环境。

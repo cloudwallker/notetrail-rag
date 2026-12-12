@@ -54,6 +54,7 @@ superpowers/
 !/src/test/java/dev/notetrail/store/QuestionRepositoryTest.java
 !/src/test/java/dev/notetrail/text/SearchTokenizerTest.java
 !/src/test/java/dev/notetrail/service/DocumentSearchTest.java
+!/src/test/java/dev/notetrail/api/DocumentLookupTest.java
 /.github/
 /benchmarks/
 /artifacts/
