@@ -29,6 +29,10 @@ public class SearchService {
   }
 
   public List<Hit> search(String query, int topK) {
+    return search(query, topK, null);
+  }
+
+  public List<Hit> search(String query, int topK, Long documentId) {
     validateQuery(query);
     if (topK < 1 || topK > 10) {
       throw new ApiValidationException("topK 必须在 1 到 10 之间。");
@@ -37,7 +41,10 @@ public class SearchService {
     if (queryTokens.isEmpty()) {
       return List.of();
     }
-    List<ChunkRecord> chunks = documentRepository.findAllChunks();
+    List<ChunkRecord> chunks =
+        documentId == null
+            ? documentRepository.findAllChunks()
+            : documentRepository.findChunks(documentId);
     if (chunks.isEmpty()) {
       return List.of();
     }

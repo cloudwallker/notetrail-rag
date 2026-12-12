@@ -125,3 +125,13 @@ A local note retrieval and evidence workspace with readable source excerpts, cle
 Search tokenization now normalizes equivalent Unicode representations in both the query and note text. Full-width Latin letters and digits match their ordinary forms, and canonically equivalent accents match. Displayed source text is preserved.
 
 笔记索引与查询使用相同的 Unicode 正规化，全角拉丁字母和数字可以匹配半角写法，等价的重音字符可互相匹配。来源片段保留原文。
+
+## Search within one note / 在单篇笔记中检索
+
+Send a positive integer `documentId` from `GET /api/documents` to `POST /api/search`. Only that note contributes to BM25 statistics and ranking, before `topK` is applied. An unknown ID yields an empty list. Omit the field or send `null` for the entire library.
+
+向 `POST /api/search` 传入从 `GET /api/documents` 获取的正整数 `documentId`。服务仅在该笔记的片段内计算 BM25 并排序，再截取前 `topK` 条。找不到该笔记时返回空列表。省略该字段或传 `null` 可检索全部笔记。
+
+```json
+{"query":"java","topK":3,"documentId":2}
+```

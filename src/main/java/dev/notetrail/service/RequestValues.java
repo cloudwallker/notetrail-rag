@@ -6,6 +6,16 @@ import dev.notetrail.api.ApiValidationException;
 public final class RequestValues {
   private RequestValues() {}
 
+  public static Long documentId(JsonNode value) {
+    if (value == null || value.isNull()) {
+      return null;
+    }
+    if (!value.isIntegralNumber() || !value.canConvertToLong() || value.longValue() <= 0) {
+      throw new ApiValidationException("documentId 必须是正整数。");
+    }
+    return value.longValue();
+  }
+
   public static int topK(JsonNode value) {
     if (value == null || value.isNull()) {
       return 5;
